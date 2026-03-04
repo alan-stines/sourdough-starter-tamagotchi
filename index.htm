@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Sourdough Stop</title>
+
+  <!-- W3.CSS -->
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css" />
+  <link rel="stylesheet" href="https://www.w3schools.com/lib/w3-theme-brown.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Georgia" />
+
+  <style>
+    /* Tiny, optional polish (not your old CSS chaos) */
+    body { font-family: Georgia, serif; }
+    .hero {
+      background: linear-gradient(115deg, rgba(80,55,35,.92), rgba(80,55,35,.55)),
+                  url("img/bread.jpg") center/cover no-repeat;
+      color: #fff;
+    }
+    .brand-logo {
+      width: 84px;
+      height: 84px;
+      object-fit: cover;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,.25);
+      border: 2px solid rgba(255,255,255,.25);
+    }
+    .soft-card {
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .commit-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+    .list-tight li { margin-bottom: 10px; }
+    a { text-decoration: none; }
+  </style>
+</head>
+
+<body class="w3-light-grey">
+
+<!-- 🍞 Sourdough Starter Tamagotchi (copy/paste) -->
+<div class="w3-content w3-padding-24" style="max-width:1100px">
+  <div class="w3-card w3-white" style="border-radius:18px; overflow:hidden;">
+    <div class="w3-container w3-theme-d4 w3-padding-16">
+      <div class="w3-row">
+        <div class="w3-col s12 m8">
+          <h2 class="w3-margin-0"><strong>Starteragotchi™</strong></h2>
+          <p class="w3-margin-0 w3-small w3-opacity">Your digital sourdough starter. Now with emotional needs. Sorry.</p>
+        </div>
+        <div class="w3-col s12 m4 w3-right-align w3-margin-top">
+          <span class="w3-tag w3-round w3-theme-l4" id="sg_ageTag">Age: 0d</span>
+          <span class="w3-tag w3-round w3-theme-l4" id="sg_stageTag">Stage: Newbie Sludge</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="w3-container w3-padding-16">
+      <!-- Status / Face -->
+      <div class="w3-row-padding">
+        <div class="w3-col s12 m4 w3-center">
+          <div class="w3-panel w3-theme-l5" style="border-radius:16px;">
+            <div style="font-size:64px; line-height:1.1" id="sg_face">🫙</div>
+            <div class="w3-large"><strong id="sg_name">Gloop</strong></div>
+            <div class="w3-small w3-text-grey" id="sg_title">Local jar, international drama.</div>
+            <hr style="border:none;border-top:1px solid #ddd" />
+            <div class="w3-small" id="sg_moodLine">Mood: judging you quietly.</div>
+          </div>
+        </div>
+
+        <div class="w3-col s12 m8">
+          <!-- Bars -->
+          <div class="w3-margin-bottom">
+            <div class="w3-small w3-text-grey">Hunger</div>
+            <div class="w3-light-grey w3-round-large">
+              <div class="w3-container w3-round-large w3-red" id="sg_hungerBar" style="width:50%">50%</div>
+            </div>
+          </div>
+
+          <div class="w3-margin-bottom">
+            <div class="w3-small w3-text-grey">Hydration</div>
+            <div class="w3-light-grey w3-round-large">
+              <div class="w3-container w3-round-large w3-blue" id="sg_hydrationBar" style="width:55%">55%</div>
+            </div>
+          </div>
+
+          <div class="w3-margin-bottom">
+            <div class="w3-small w3-text-grey">Cleanliness (a.k.a. jar vibes)</div>
+            <div class="w3-light-grey w3-round-large">
+              <div class="w3-container w3-round-large w3-brown" id="sg_cleanBar" style="width:65%">65%</div>
+            </div>
+          </div>
+
+          <div class="w3-margin-bottom">
+            <div class="w3-small w3-text-grey">Activity</div>
+            <div class="w3-light-grey w3-round-large">
+              <div class="w3-container w3-round-large w3-green" id="sg_activityBar" style="width:40%">40%</div>
+            </div>
+          </div>
+
+          <div class="w3-margin-bottom">
+            <div class="w3-small w3-text-grey">Acidity (tang level)</div>
+            <div class="w3-light-grey w3-round-large">
+              <div class="w3-container w3-round-large w3-purple" id="sg_acidBar" style="width:35%">35%</div>
+            </div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="w3-row-padding w3-margin-top">
+            <div class="w3-col s12 m6 l4 w3-margin-bottom">
+              <button class="w3-button w3-block w3-theme w3-round-large" onclick="SG.act('feed')">
+                🍚 Feed
+              </button>
+              <div class="w3-small w3-text-grey w3-center">“Carbs for the culture.”</div>
+            </div>
+            <div class="w3-col s12 m6 l4 w3-margin-bottom">
+              <button class="w3-button w3-block w3-white w3-border w3-round-large" onclick="SG.act('water')">
+                💧 Add Water
+              </button>
+              <div class="w3-small w3-text-grey w3-center">Because dryness is a personality flaw.</div>
+            </div>
+            <div class="w3-col s12 m6 l4 w3-margin-bottom">
+              <button class="w3-button w3-block w3-white w3-border w3-round-large" onclick="SG.act('stir')">
+                🥄 Stir
+              </button>
+              <div class="w3-small w3-text-grey w3-center">Therapy, but for yeast.</div>
+            </div>
+            <div class="w3-col s12 m6 l4 w3-margin-bottom">
+              <button class="w3-button w3-block w3-white w3-border w3-round-large" onclick="SG.act('discard')">
+                🗑️ Discard
+              </button>
+              <div class="w3-small w3-text-grey w3-center">A ritual sacrifice. Very normal.</div>
+            </div>
+            <div class="w3-col s12 m6 l4 w3-margin-bottom">
+              <button class="w3-button w3-block w3-white w3-border w3-round-large" onclick="SG.act('clean')">
+                🧽 Clean Jar
+              </button>
+              <div class="w3-small w3-text-grey w3-center">Minimal effort, maximum smugness.</div>
+            </div>
+            <div class="w3-col s12 m6 l4 w3-margin-bottom">
+              <button class="w3-button w3-block w3-black w3-round-large" onclick="SG.act('ignore')" title="This is a bad idea. So you'll do it.">
+                😈 Ignore
+              </button>
+              <div class="w3-small w3-text-grey w3-center">For chaos enthusiasts.</div>
+            </div>
+          </div>
+
+          <!-- Log -->
+          <div class="w3-panel w3-theme-l5" style="border-radius:16px;">
+            <div class="w3-row">
+              <div class="w3-col s12 m8">
+                <strong>Status Log</strong>
+                <div class="w3-small w3-text-grey">Everything is fine. (It isn’t.)</div>
+              </div>
+              <div class="w3-col s12 m4 w3-right-align">
+                <button class="w3-button w3-small w3-white w3-border w3-round" onclick="SG.rename()">Rename</button>
+                <button class="w3-button w3-small w3-white w3-border w3-round" onclick="SG.reset()">Reset</button>
+              </div>
+            </div>
+            <div id="sg_log" class="w3-small" style="max-height:140px; overflow:auto; margin-top:10px; line-height:1.35"></div>
+          </div>
+
+          <div class="w3-small w3-text-grey w3-center">
+            Autosaves. Because even your starter deserves stability, apparently.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Starteragotchi™ — snarky sourdough starter sim
+   - ticks every 3 seconds (tuneable)
+   - state persists in localStorage
+   - no dependencies beyond W3.css for styling
+*/
+(() => {
+  const KEY = "starteragotchi_v1";
+
+  const clamp = (n, a=0, b=100) => Math.max(a, Math.min(b, n));
+  const now = () => Date.now();
+
+  const faces = {
+    thriving: "✨🫙✨",
+    happy: "😊🫙",
+    ok: "🫙",
+    hungry: "🥺🫙",
+    angry: "😠🫙",
+    doomed: "💀🫙"
+  };
+
+  const moodLines = [
+    "Mood: judging you quietly.",
+    "Mood: cautiously optimistic. Don’t ruin it.",
+    "Mood: thriving. Try not to faint.",
+    "Mood: needy. Like a houseplant with opinions.",
+    "Mood: sour. Just like your personality.",
+    "Mood: plotting. (You deserve it.)"
+  ];
+
+  const stageForAge = (days) => {
+    if (days < 2) return "Newbie Sludge";
+    if (days < 7) return "Bubbly Intern";
+    if (days < 21) return "Reliable Gremlin";
+    return "Elder Yeast Council";
+  };
+
+  const defaultState = () => ({
+    name: "Gloop",
+    createdAt: now(),
+    lastTick: now(),
+    hunger: 50,     // higher = more hungry (bad)
+    hydration: 55,  // higher = wetter (good-ish)
+    clean: 65,      // higher = cleaner (good)
+    activity: 40,   // higher = more bubbly (good)
+    acid: 35,       // higher = more tang (neutral-good unless extreme)
+    alive: true,
+    log: [
+      { t: now(), m: "You adopted a starter. Congratulations. It’s alive because of you now." }
+    ]
+  });
+
+  const load = () => {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return defaultState();
+      const s = JSON.parse(raw);
+      // sanity defaults
+      return { ...defaultState(), ...s };
+    } catch {
+      return defaultState();
+    }
+  };
+
+  const save = () => {
+    localStorage.setItem(KEY, JSON.stringify(SG.state));
+  };
+
+  const log = (m) => {
+    SG.state.log.unshift({ t: now(), m });
+    SG.state.log = SG.state.log.slice(0, 60);
+  };
+
+  const fmtTime = (ts) => {
+    const d = new Date(ts);
+    return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  };
+
+  const setBar = (id, value, label, colorClass) => {
+    const el = document.getElementById(id);
+    const v = clamp(value);
+    el.style.width = v + "%";
+    el.textContent = v + "%";
+    el.className = "w3-container w3-round-large " + colorClass;
+    el.setAttribute("aria-label", label + " " + v + "%");
+  };
+
+  const overall = (s) => {
+    // Rough health score: lower hunger is good, higher hydration/clean/activity are good, acid moderate is good.
+    const acidPenalty = Math.abs(s.acid - 45) * 0.6; // target tang ~45
+    const score =
+      (100 - s.hunger) * 0.35 +
+      s.hydration * 0.20 +
+      s.clean * 0.15 +
+      s.activity * 0.25 +
+      (100 - acidPenalty) * 0.05;
+    return clamp(Math.round(score));
+  };
+
+  const pickFace = (s) => {
+    if (!s.alive) return faces.doomed;
+    const sc = overall(s);
+    if (sc >= 80) return faces.thriving;
+    if (sc >= 65) return faces.happy;
+    if (sc >= 45) return faces.ok;
+    if (sc >= 30) return faces.hungry;
+    return faces.angry;
+  };
+
+  const render = () => {
+    const s = SG.state;
+    // tags
+    const days = Math.floor((now() - s.createdAt) / (1000 * 60 * 60 * 24));
+    document.getElementById("sg_ageTag").textContent = "Age: " + days + "d";
+    document.getElementById("sg_stageTag").textContent = "Stage: " + stageForAge(days);
+
+    // bars
+    setBar("sg_hungerBar", s.hunger, "Hunger", s.hunger > 70 ? "w3-red" : s.hunger > 45 ? "w3-orange" : "w3-green");
+    setBar("sg_hydrationBar", s.hydration, "Hydration", s.hydration < 30 ? "w3-red" : s.hydration < 50 ? "w3-blue" : "w3-teal");
+    setBar("sg_cleanBar", s.clean, "Cleanliness", s.clean < 35 ? "w3-red" : s.clean < 60 ? "w3-brown" : "w3-green");
+    setBar("sg_activityBar", s.activity, "Activity", s.activity < 25 ? "w3-red" : s.activity < 55 ? "w3-green" : "w3-teal");
+    setBar("sg_acidBar", s.acid, "Acidity", s.acid < 20 ? "w3-blue" : s.acid > 80 ? "w3-red" : "w3-purple");
+
+    // face + mood
+    document.getElementById("sg_face").textContent = pickFace(s);
+    document.getElementById("sg_name").textContent = s.name;
+
+    let title = "Local jar, international drama.";
+    const sc = overall(s);
+    if (!s.alive) title = "Former starter. Current regret.";
+    else if (sc >= 80) title = "Fermentation icon. Honestly impressive.";
+    else if (sc >= 60) title = "Functional. Like your best days.";
+    else if (sc >= 40) title = "Surviving. Barely.";
+    else title = "A cautionary tale.";
+
+    document.getElementById("sg_title").textContent = title;
+
+    const mood = moodLines[(Math.floor(now()/10000) % moodLines.length)];
+    document.getElementById("sg_moodLine").textContent = s.alive ? mood : "Mood: deceased. Great job.";
+
+    // log
+    const logEl = document.getElementById("sg_log");
+    logEl.innerHTML = s.log.map(item => {
+      return `<div style="padding:6px 0;border-bottom:1px solid rgba(0,0,0,.06)">
+        <span class="w3-text-grey">[${fmtTime(item.t)}]</span> ${escapeHtml(item.m)}
+      </div>`;
+    }).join("");
+  };
+
+  const escapeHtml = (str) =>
+    String(str)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+
+  const randomEvent = () => {
+    const s = SG.state;
+    if (!s.alive) return;
+
+    const r = Math.random();
+    // small chance events
+    if (r < 0.08) {
+      s.activity = clamp(s.activity + 8);
+      s.acid = clamp(s.acid + 4);
+      log("It got bubbly for no reason. Fermentation is basically witchcraft.");
+    } else if (r < 0.14) {
+      s.clean = clamp(s.clean - 10);
+      log("The jar looks… lived-in. A polite way of saying ‘gross’.");
+    } else if (r < 0.18) {
+      s.hunger = clamp(s.hunger + 10);
+      log("It’s hungry. Again. This is your life now.");
+    }
+  };
+
+  const tick = () => {
+    const s = SG.state;
+    const t = now();
+
+    // catch-up if tab was closed: apply ticks based on elapsed time
+    const elapsed = Math.max(0, t - (s.lastTick || t));
+    const steps = Math.min(200, Math.floor(elapsed / SG.TICK_MS));
+    if (steps <= 0) return;
+
+    for (let i = 0; i < steps; i++) {
+      if (!s.alive) break;
+
+      // natural drift
+      s.hunger = clamp(s.hunger + 2.0);               // gets hungrier
+      s.hydration = clamp(s.hydration - 0.9);         // dries a bit
+      s.clean = clamp(s.clean - 0.6);                 // jar gets gross
+      s.activity = clamp(s.activity - 1.1);           // activity fades
+      s.acid = clamp(s.acid + 0.5);                   // tang slowly rises
+
+      // if hydrated & fed, activity rises a bit
+      if (s.hunger < 45 && s.hydration > 45) {
+        s.activity = clamp(s.activity + 0.8);
+      }
+
+      // extreme conditions penalties
+      if (s.hydration < 18) s.activity = clamp(s.activity - 2.0);
+      if (s.hunger > 85) s.activity = clamp(s.activity - 2.5);
+      if (s.clean < 15) s.activity = clamp(s.activity - 2.0);
+
+      // random event occasionally
+      if (Math.random() < 0.06) randomEvent();
+
+      // death check (dramatic, but not too punishing)
+      if (s.hunger >= 100 || s.activity <= 0) {
+        s.alive = false;
+        log("It has perished. Not with dignity. With bubbles.");
+        log("Reset it if you want forgiveness. (You won’t get it, but still.)");
+      }
+    }
+
+    s.lastTick = t;
+    save();
+    render();
+  };
+
+  const actions = {
+    feed() {
+      const s = SG.state;
+      if (!s.alive) return log("Feeding a dead starter is… a choice. Press Reset.");
+      s.hunger = clamp(s.hunger - 28);
+      s.activity = clamp(s.activity + 8);
+      s.acid = clamp(s.acid - 6);
+      log("Fed it. It’s satisfied. For like 30 seconds.");
+    },
+    water() {
+      const s = SG.state;
+      if (!s.alive) return log("Water doesn’t fix dead. Ask a necromancer.");
+      s.hydration = clamp(s.hydration + 22);
+      s.activity = clamp(s.activity + 4);
+      log("Added water. It’s less crusty now. Unlike your group chat.");
+    },
+    stir() {
+      const s = SG.state;
+      if (!s.alive) return log("Stirring a corpse: not recommended.");
+      s.activity = clamp(s.activity + 14);
+      s.clean = clamp(s.clean - 3);
+      log("Stirred it. It feels heard. It’s still judging you.");
+    },
+    discard() {
+      const s = SG.state;
+      if (!s.alive) return log("Discarding it now is redundant. Nature already did that.");
+      s.hunger = clamp(s.hunger - 10);
+      s.acid = clamp(s.acid - 12);
+      s.clean = clamp(s.clean + 6);
+      log("Discarded some. The ritual is complete. The yeast gods are appeased.");
+    },
+    clean() {
+      const s = SG.state;
+      if (!s.alive) return log("Cleaning the jar after death: guilt-cleaning. Classic.");
+      s.clean = clamp(s.clean + 28);
+      log("Cleaned the jar. Congratulations on doing the bare minimum.");
+    },
+    ignore() {
+      const s = SG.state;
+      if (!s.alive) return log("Ignoring it more will not resurrect it. Shocking.");
+      s.hunger = clamp(s.hunger + 8);
+      s.hydration = clamp(s.hydration - 5);
+      s.clean = clamp(s.clean - 4);
+      s.activity = clamp(s.activity - 6);
+      log("You ignored it. It noticed. It will remember this.");
+    }
+  };
+
+  // Public-ish object
+  window.SG = {
+    TICK_MS: 3000,
+    state: load(),
+    act(type) {
+      if (!actions[type]) return;
+      actions[type]();
+      save();
+      render();
+    },
+    rename() {
+      const s = this.state;
+      const n = prompt("Name your starter (try to be normal):", s.name);
+      if (!n) return;
+      s.name = n.trim().slice(0, 24) || s.name;
+      log(`Renamed to "${s.name}". It didn’t consent, but ok.`);
+      save();
+      render();
+    },
+    reset() {
+      if (!confirm("Reset Starteragotchi™? This will erase its entire dramatic backstory.")) return;
+      this.state = defaultState();
+      save();
+      render();
+    }
+  };
+
+  // initial render + ticking
+  render();
+  setInterval(tick, window.SG.TICK_MS);
+})();
+</script>
+<!-- /Starteragotchi™ -->
+</body>
+</html>
